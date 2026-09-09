@@ -4,31 +4,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Portfolio</title>
+  <meta name="description" content="Portfolio of Chrislhin Malabanan — BSIT student, aspiring web developer and UI/UX designer.">
+  <title>Chrislhin Malabanan | Web Developer</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playball&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-dark glass fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-light glass fixed-top">
     <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="images/logo.jpg" width="70" height="70" alt="Logo" class="me-2 rounded-circle">
-        <span class="fs-4">My Portfolio</span>
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/logo.jpg" width="70" height="70" alt="Chrislhin Malabanan logo" class="me-2 rounded-circle">
+        <span class="brand-name">Chrislhin Malabanan</span>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav nav-underline gap-4">
-          <li class="nav-item"><a class="nav-link active" href="#">About Me</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html">About Me</a></li>
           <li class="nav-item"><a class="nav-link" href="works.html">Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacts.html">Contacts</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html">Contact</a></li>
           <li class="nav-item">
-            <button id="modeToggle" class="btn btn-outline-light btn-sm">Dark</button>
+            <button id="modeToggle" class="btn btn-outline-dark btn-sm" type="button">Dark</button>
           </li>
         </ul>
       </div>
@@ -43,25 +45,33 @@
       <section class="glass p-5 rounded-4 mb-5 text-center text-md-start">
         <div class="row align-items-center g-4">
           <div class="col-md-4 text-center">
-            <img src="images/profile.png" class="profile-img">
+            <img src="images/profile.jpg" alt="Chrislhin Malabanan profile photo" class="profile-img">
           </div>
           <div class="col-md-8">
-            <p class="greet-text">Hello! I'm</p>
-            <h1 class="name-text">Chrislhin Malabanan</h1>
+            <p class="greet-text display-font">Hello! I'm</p>
+            <h1 class="name-text display-font">Chrislhin Malabanan</h1>
             <p class="role-text">I am a <span id="typing"></span><span class="cursor">|</span></p>
             <p class="about-text">
-              Passionate about web design, user experience, and modern UI development.
+              BSIT student at Polytechnic University of the Philippines. Currently seeking internship and opportunities.
             </p>
-            <a href="files/resume.pdf" class="btn btn-outline-light mt-3" download>Download Resume</a>
+            <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center justify-content-md-start">
+              <a href="works.html" class="btn btn-primary">View My Work</a>
+              <a href="contacts.html" class="btn btn-outline-dark">Contact Me</a>
+              <a href="files/resume.pdf" class="btn btn-outline-dark" download>Download Resume</a>
+            </div>
           </div>
         </div>
       </section>
 
+      <section class="glass p-5 rounded-4 mb-5">
+        <h2 class="section-title display-font mb-5">Skills</h2>
+        <div class="row g-4" id="skillsGrid"></div>
+      </section>
+
       <section class="glass p-5 rounded-4">
         <div class="row g-5">
-
           <div class="col-md-6">
-            <h2 class="section-title mb-5">Educational Background</h2>
+            <h2 class="section-title display-font mb-5 text-md-start">Education</h2>
             <div class="timeline">
               <div class="timeline-item">
                 <span class="dot"></span>
@@ -69,132 +79,33 @@
                 <p>Polytechnic University of the Philippines</p>
                 <small>2023 – Present</small>
               </div>
-
-              <div class="timeline-item">
-                <span class="dot"></span>
-                <h5>Senior High School – STEM Strand</h5>
-                <p>St. John Academy of Visual And Performing Arts</p>
-                <small>2021 – 2023</small>
-              </div>
-
-              <div class="timeline-item">
-                <span class="dot"></span>
-                <h5>Junior High School</h5>
-                <p>Janopol Oriental National High School</p>
-                <small>2017– 2021</small>
-              </div>
             </div>
           </div>
 
           <div class="col-md-6">
-            <h2 class="section-title mb-5">Certificates</h2>
-
-            <div class="certificate-grid" id="certificateGrid">
-            </div>
+            <h2 class="section-title display-font mb-5 text-md-start">Certificates</h2>
+            <div class="certificate-grid" id="certificateGrid"></div>
           </div>
-
         </div>
       </section>
 
     </div>
   </main>
 
-  <div class="modal fade" id="certificateModal" tabindex="-1">
+  <div class="modal fade" id="certificateModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content glass border-0">
         <div class="modal-body text-center">
-          <img id="modalCertificateImg" class="img-fluid rounded-3">
+          <img id="modalCertificateImg" class="img-fluid rounded-3" alt="Certificate preview">
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const roles = ["IT Student", "Aspiring Web Developer", "Aspiring UI/UX Designer"];
-    let i = 0, j = 0;
-    const typingSpeed = 100, eraseSpeed = 50, delay = 1500;
-    const typingSpan = document.getElementById("typing");
-    const cursor = document.querySelector(".cursor");
-
-    function type() {
-      if (j < roles[i].length) {
-        typingSpan.textContent += roles[i][j];
-        j++;
-        setTimeout(type, typingSpeed);
-      } else {
-        setTimeout(erase, delay);
-      }
-    }
-
-    function erase() {
-      if (j > 0) {
-        typingSpan.textContent = roles[i].substring(0, j-1);
-        j--;
-        setTimeout(erase, eraseSpeed);
-      } else {
-        i = (i + 1) % roles.length;
-        setTimeout(type, typingSpeed);
-      }
-    }
-
-    type();
-
-    function showCertificate(src) {
-      document.getElementById("modalCertificateImg").src = src;
-    }
-
-    const modeToggle = document.getElementById("modeToggle");
-
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.body.classList.toggle("dark-mode", isDark);
-      if (modeToggle) {
-        modeToggle.textContent = isDark ? "Light" : "Dark";
-        modeToggle.classList.toggle("btn-light", !isDark);
-        modeToggle.classList.toggle("btn-outline-light", isDark);
-      }
-    }
-
-    const savedTheme = localStorage.getItem("theme") || "light";
-    applyTheme(savedTheme);
-
-    if (modeToggle) {
-      modeToggle.addEventListener("click", () => {
-        const newTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-        localStorage.setItem("theme", newTheme);
-        applyTheme(newTheme);
-      });
-    }
-
-    const certificates = [
-      {
-        src: "images/A-sys Certificate.jpg",
-        label: "Certificate"
-      },
-      {
-        src: "images/Tech Nexus.jpg",
-        label: "Certificate"
-      }
-    ];
-
-    const certificateGrid = document.getElementById("certificateGrid");
-
-    certificates.forEach(cert => {
-      const card = document.createElement("div");
-      card.className = "certificate-card";
-      card.setAttribute("data-bs-toggle", "modal");
-      card.setAttribute("data-bs-target", "#certificateModal");
-      card.onclick = () => showCertificate(cert.src);
-
-      card.innerHTML = `
-        <img src="${cert.src}">
-        <div class="overlay">View</div>
-        <p>${cert.label}</p>
-      `;
-
-      certificateGrid.appendChild(card);
-    });
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/home.js"></script>
 </body>
+
 </html>

@@ -1,3 +1,16 @@
+:root {
+  --bg-subtle: #fbfcf8;
+  --accent: #2563eb;
+  --text-primary: #1e293b;
+  --text-muted: #64748b;
+  --border: rgba(148, 163, 184, 0.35);
+  --glass-bg: #edf3d8;;
+  --glass-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --timeline-line: #F7F8FA;
+  --profile-border: #e2e8f0;
+  --cursor-color: #1e293b;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,24 +20,29 @@ body {
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-family: 'Segoe UI', Geneva, sans-serif;
-  color: #ffffff;
-
-  background: #0b0f1a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary);
   background:
-    radial-gradient(circle at top right, #3b82f6, transparent 40%),
-    radial-gradient(circle at bottom left, #22d3ee, transparent 40%),
-    #0b0f1a;
-
+    radial-gradient(circle at top right, rgba(226, 232, 240, 0.7), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(241, 245, 249, 0.9), transparent 50%),
+    var(--bg-subtle);
   overflow-x: hidden;
 }
 
+.display-font {
+  font-family: "Playball", cursive;
+}
+
 .navbar,
-.navbar .nav-link {
-  font-family: 'Playball', cursive;
-  font-size: 1.1rem;
-  letter-spacing: 1px;
-  color: #ffffff;
+.navbar .nav-link,
+.brand-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  color: var(--text-primary);
+}
+
+.brand-name {
+  font-weight: 600;
 }
 
 .navbar .nav-link:hover {
@@ -32,71 +50,88 @@ body {
 }
 
 .nav-underline .nav-link.active {
-  color: #38bdf8;
+  color: var(--accent);
 }
 
 .navbar-spacer {
   height: 100px;
 }
 
-
 .glass {
-  background: rgba(0,0,0,0.25);
+  background: var(--glass-bg);
   backdrop-filter: blur(15px);
-  border: 1px solid rgba(255,255,255,0.15);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-}
-
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
 }
 
 .profile-img {
   max-width: 350px;
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 5px solid #ffffff;
+  border: 5px solid var(--profile-border);
 }
 
 .greet-text {
-  font-family: 'Playball', cursive;
   font-size: 3rem;
 }
 
 .name-text {
-  font-family: 'Playball', cursive;
-  font-size: 6rem;
+  font-size: 5rem;
+  line-height: 1.1;
 }
 
 .role-text {
   font-size: 1.5rem;
-  opacity: 0.9;
+  color: var(--text-muted);
 }
 
 .about-text {
   margin-top: 15px;
-  max-width: 600px;
+  max-width: 620px;
+  color: var(--text-muted);
+  line-height: 1.7;
 }
-
 
 .section-title {
-  font-family: 'Playball', cursive;
   font-size: 2.8rem;
-  text-align: center;
 }
 
-
-.work-card {
-  height: 380px;
-  background-size: cover;
-  background-position: center;
+.page-subtitle {
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-inline: auto;
 }
 
+.skill-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.skill-card h5 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-list li {
+  padding: 0.35rem 0;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-list li:last-child {
+  border-bottom: none;
+}
 
 .timeline {
   position: relative;
@@ -110,12 +145,16 @@ body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #ffffff;
+  background: var(--timeline-line);
 }
 
 .timeline-item {
   position: relative;
   margin-bottom: 40px;
+}
+
+.timeline-item small {
+  color: var(--text-muted);
 }
 
 .timeline-item .dot {
@@ -124,10 +163,9 @@ body {
   top: 8px;
   width: 14px;
   height: 14px;
-  background: #38bdf8;
+  background: var(--accent);
   border-radius: 50%;
 }
-
 
 .certificate-grid {
   display: grid;
@@ -159,7 +197,8 @@ body {
 .certificate-card .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.65);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,10 +216,101 @@ body {
   max-height: 80vh;
 }
 
+.work-card {
+  height: 380px;
+  background-size: cover;
+  background-position: center;
+}
+
+.work-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 45%, rgba(15, 23, 42, 0.35) 100%);
+  color: #ffffff;
+}
+
+.work-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.work-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.work-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.work-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.85);
+  color: #ffffff;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow);
+  color: inherit;
+}
+
+.contact-card strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.contact-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 .cursor {
   display: inline-block;
   width: 2px;
-  background-color: #ffffff;
+  background-color: var(--cursor-color);
   animation: blink 0.7s infinite;
   margin-left: 2px;
 }
@@ -199,44 +329,56 @@ body {
   transform: scale(1.1);
 }
 
-
 .dark-mode {
-  background:
-    radial-gradient(circle at top right, rgba(59,130,246,0.3), transparent 40%),
-    radial-gradient(circle at bottom left, rgba(34,211,238,0.3), transparent 40%),
-    #000000;
+  --bg-subtle: #0f172a;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.2);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --timeline-line: #475569;
+  --profile-border: #334155;
+  --cursor-color: #f1f5f9;
 
+  background:
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(100, 116, 139, 0.15), transparent 45%),
+    var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.dark-mode .navbar,
+.dark-mode .navbar .nav-link,
+.dark-mode .brand-name {
   color: #ffffff;
 }
 
-.dark-mode .glass {
-  background: rgba(0,0,0,0.5);
-  border-color: rgba(255,255,255,0.2);
+.dark-mode .skill-card,
+.dark-mode .contact-card {
+  background: rgba(15, 23, 42, 0.5);
 }
 
-.dark-mode .timeline::before,
-.dark-mode .timeline-item .dot {
-  background: #ffffff;
+.dark-mode .btn-outline-dark {
+  color: var(--text-primary);
+  border-color: #64748b;
 }
 
+.dark-mode .btn-outline-dark:hover {
+  color: #0f172a;
+  background-color: #f1f5f9;
+  border-color: #f1f5f9;
+}
 
-/* Tablets */
 @media (max-width: 991.98px) {
-
   .greet-text { font-size: 2.4rem; }
-  .name-text { font-size: 4rem; }
+  .name-text { font-size: 3.5rem; }
   .section-title { font-size: 2.2rem; }
-
   .navbar-spacer { height: 80px; }
-
   .profile-img { max-width: 260px; }
-
   .work-card { height: 320px; }
 }
 
-/* Phones */
 @media (max-width: 575.98px) {
-
   .greet-text,
   .name-text,
   .role-text,
@@ -245,17 +387,12 @@ body {
   }
 
   .greet-text { font-size: 2rem; }
-  .name-text { font-size: 3rem; }
+  .name-text { font-size: 2.75rem; }
   .role-text { font-size: 1.1rem; }
   .about-text { font-size: 0.95rem; }
-
   .section-title { font-size: 2rem; }
-
   .navbar-spacer { height: 70px; }
-
   .profile-img { max-width: 220px; }
-
-  .work-card { height: 260px; }
-
+  .work-card { height: 280px; }
   .certificate-card p { font-size: 0.85rem; }
 }
