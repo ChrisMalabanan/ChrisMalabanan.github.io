@@ -92,5 +92,5 @@ const skills = [
   { category: "Programming Languages", items: ["C", "C++", "Python", "JavaScript", "PHP"] },
   { category: "Web Technologies", items: ["HTML", "CSS", "Bootstrap"] },
   { category: "Database & Query Languages", items: ["MySQL"] },
-  { category: "Tools", items: ["Git", "GitHub", "VS Code", "MySQL Workbench"] },
+  { category: "Tools", items: ["Git", "GitHub", "VS Code", "MySQL Workbench", "Power BI"] },
 ];
