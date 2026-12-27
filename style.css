@@ -146,3 +146,38 @@ iframe {height:72vh}
 
 .cover img[src$="/BananaQ/logo.png"] {background:#7CEB70}
 .cover img[src$="/aurelianalogo.png"] {background:#54252B}
+
+/* Shared portfolio footer */
+.site-footer {
+  display:grid;
+  grid-template-columns:2.4fr 1fr 1fr;
+  align-items:start;
+  gap:32px 24px;
+  margin:64px 0 24px;
+  padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) 18px;
+  background:var(--wash);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:24px;
+}
+.foot-name,.foot-base {display:flex;align-items:center;gap:12px}
+.foot-name {width:fit-content;font:normal clamp(20px,2.3vw,30px) Georgia,serif;letter-spacing:-.04em}
+.foot-name .logo {flex:none}
+.foot-info p {margin:12px 0 6px;font-size:15px}
+.foot-email,.foot-base a {color:var(--accent)}
+.foot-links {display:grid;justify-items:start;gap:10px;font-size:15px}
+.foot-links small {margin:6px 0 4px}
+.foot-base {
+  grid-column:1/-1;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  color:var(--muted);
+  font-size:14px;
+}
+@media(max-width:760px){
+  .site-footer {grid-template-columns:1fr 1fr;gap:22px 12px;margin-top:42px}
+  .foot-info {grid-column:1/-1}
+  .foot-base {font-size:13px}
+}
