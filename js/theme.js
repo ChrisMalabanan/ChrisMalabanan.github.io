@@ -1,26 +1,12 @@
-(function () {
-  const modeToggle = document.getElementById("modeToggle");
-  if (!modeToggle) return;
-
-  function applyTheme(theme) {
-    const isDark = theme === "dark";
-    document.body.classList.toggle("dark-mode", isDark);
-
-    document.querySelectorAll(".navbar").forEach((nav) => {
-      nav.classList.toggle("navbar-dark", isDark);
-      nav.classList.toggle("navbar-light", !isDark);
-    });
-
-    modeToggle.textContent = isDark ? "Light" : "Dark";
-    modeToggle.classList.toggle("btn-outline-dark", !isDark);
-    modeToggle.classList.toggle("btn-outline-light", isDark);
-  }
-
-  applyTheme(localStorage.getItem("theme") || "light");
-
-  modeToggle.addEventListener("click", () => {
-    const newTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-    localStorage.setItem("theme", newTheme);
-    applyTheme(newTheme);
-  });
-})();
+const toggle = document.querySelector("#modeToggle");
+function setTheme(dark) {
+  document.body.classList.toggle("dark-mode", dark);
+  toggle.textContent = dark ? "Light" : "Dark";
+  toggle.setAttribute("aria-label", "Switch to " + toggle.textContent + " mode");
+}
+setTheme(localStorage.getItem("portfolio-blue-theme") === "dark");
+toggle.onclick = () => {
+  const dark = !document.body.classList.contains("dark-mode");
+  setTheme(dark);
+  localStorage.setItem("portfolio-blue-theme", dark ? "dark" : "light");
+};

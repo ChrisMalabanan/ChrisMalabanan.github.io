@@ -1,85 +1,29 @@
-(function () {
-  const roles = ["IT Student", "Aspiring Web Developer", "Aspiring UI/UX Designer"];
-  const typingSpan = document.getElementById("typing");
-  const skillsGrid = document.getElementById("skillsGrid");
-  const certificateGrid = document.getElementById("certificateGrid");
-  const modalImg = document.getElementById("modalCertificateImg");
+document.querySelector("#skillsGrid").innerHTML = skills.map(skill => `
+  <div class="skill"><b>${skill.category}</b>
+    <div class="actions">${skill.items.map(item => `<span>${item}</span>`).join("")}</div>
+  </div>`).join("");
 
-  let roleIndex = 0;
-  let charIndex = 0;
-  const typingSpeed = 100;
-  const eraseSpeed = 50;
-  const pauseDelay = 1500;
-
-  function type() {
-    if (!typingSpan) return;
-
-    const currentRole = roles[roleIndex];
-    if (charIndex < currentRole.length) {
-      typingSpan.textContent += currentRole[charIndex];
-      charIndex++;
-      setTimeout(type, typingSpeed);
-    } else {
-      setTimeout(erase, pauseDelay);
-    }
+const preview = document.querySelector("#preview");
+const frame = preview.querySelector("iframe");
+const photo = preview.querySelector("img");
+function showDocument(cert) {
+  frame.hidden = !!cert;
+  photo.hidden = !cert;
+  preview.querySelectorAll("a").forEach(a => a.hidden = !!cert);
+  if (cert) {
+    photo.src = cert.src;
+    photo.alt = cert.label;
+  } else {
+    frame.src = preview.querySelector("a").href;
   }
-
-  function erase() {
-    if (!typingSpan) return;
-
-    if (charIndex > 0) {
-      typingSpan.textContent = roles[roleIndex].substring(0, charIndex - 1);
-      charIndex--;
-      setTimeout(erase, eraseSpeed);
-    } else {
-      roleIndex = (roleIndex + 1) % roles.length;
-      setTimeout(type, typingSpeed);
-    }
-  }
-
-  function renderSkills() {
-    if (!skillsGrid) return;
-
-    skills.forEach((group) => {
-      const col = document.createElement("div");
-      col.className = "col-sm-6 col-lg-4";
-
-      col.innerHTML = `
-        <div class="skill-card h-100">
-          <h5>${group.category}</h5>
-          <ul class="skill-list">
-            ${group.items.map((item) => `<li>${item}</li>`).join("")}
-          </ul>
-        </div>
-      `;
-
-      skillsGrid.appendChild(col);
-    });
-  }
-
-  function renderCertificates() {
-    if (!certificateGrid) return;
-
-    certificates.forEach((cert) => {
-      const card = document.createElement("div");
-      card.className = "certificate-card";
-      card.setAttribute("data-bs-toggle", "modal");
-      card.setAttribute("data-bs-target", "#certificateModal");
-      card.addEventListener("click", () => {
-        if (modalImg) modalImg.src = cert.src;
-      });
-
-      card.innerHTML = `
-        <img src="${cert.src}" alt="${cert.label}">
-        <div class="overlay">View</div>
-        <p>${cert.label}</p>
-      `;
-
-      certificateGrid.appendChild(card);
-    });
-  }
-
-  type();
-  renderSkills();
-  renderCertificates();
-})();
+  preview.showModal();
+}
+preview.querySelector("button").onclick = () => preview.close();
+preview.onclose = () => frame.removeAttribute("src");
+document.querySelector("#cv").onclick = () => showDocument();
+certificates.forEach(cert => {
+  const button = document.createElement("button");
+  button.innerHTML = `<img src="${cert.src}" alt="">${cert.label}<span>↗</span>`;
+  button.onclick = () => showDocument(cert);
+  document.querySelector("#certs").append(button);
+});

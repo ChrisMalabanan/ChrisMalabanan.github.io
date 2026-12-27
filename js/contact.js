@@ -5,7 +5,7 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = form.name.value.trim();
+    const name = form.elements.namedItem("name").value.trim();
     const email = form.email.value.trim();
     const message = form.message.value.trim();
 
@@ -17,3 +17,4 @@
     window.location.href = `mailto:mchrislhin@gmail.com?subject=${subject}&body=${body}`;
   });
 })();
+

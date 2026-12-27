@@ -1,111 +1,71 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Chrislhin Malabanan — BSIT student, aspiring web developer and UI/UX designer.">
-  <title>Chrislhin Malabanan | Web Developer</title>
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playball&display=swap" rel="stylesheet">
+  <title>Chrislhin Malabanan | About</title>
+  <meta name="description" content="Chrislhin Malabanan — BSIT student, web developer and aspiring data analyst. About.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/works.js"></script>
+  <script defer src="js/home.js"></script>
 </head>
-
-<body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-light glass fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center" href="index.html">
-        <img src="images/logo.jpg" width="70" height="70" alt="Chrislhin Malabanan logo" class="me-2 rounded-circle">
-        <span class="brand-name">Chrislhin Malabanan</span>
-      </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav nav-underline gap-4">
-          <li class="nav-item"><a class="nav-link active" href="index.html">About Me</a></li>
-          <li class="nav-item"><a class="nav-link" href="works.html">Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacts.html">Contact</a></li>
-          <li class="nav-item">
-            <button id="modeToggle" class="btn btn-outline-dark btn-sm" type="button">Dark</button>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <div class="navbar-spacer"></div>
-
-  <main class="flex-grow-1 py-5">
-    <div class="container">
-
-      <section class="glass p-5 rounded-4 mb-5 text-center text-md-start">
-        <div class="row align-items-center g-4">
-          <div class="col-md-4 text-center">
-            <img src="images/profile.jpg" alt="Chrislhin Malabanan profile photo" class="profile-img">
-          </div>
-          <div class="col-md-8">
-            <p class="greet-text display-font">Hello! I'm</p>
-            <h1 class="name-text display-font">Chrislhin Malabanan</h1>
-            <p class="role-text">I am a <span id="typing"></span><span class="cursor">|</span></p>
-            <p class="about-text">
-              BSIT student at Polytechnic University of the Philippines. Currently seeking internship and opportunities.
-            </p>
-            <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center justify-content-md-start">
-              <a href="works.html" class="btn btn-primary">View My Work</a>
-              <a href="contacts.html" class="btn btn-outline-dark">Contact Me</a>
-              <a href="files/resume.pdf" class="btn btn-outline-dark" download>Download Resume</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="glass p-5 rounded-4 mb-5">
-        <h2 class="section-title display-font mb-5">Skills</h2>
-        <div class="row g-4" id="skillsGrid"></div>
-      </section>
-
-      <section class="glass p-5 rounded-4">
-        <div class="row g-5">
-          <div class="col-md-6">
-            <h2 class="section-title display-font mb-5 text-md-start">Education</h2>
-            <div class="timeline">
-              <div class="timeline-item">
-                <span class="dot"></span>
-                <h5>Bachelor of Science in Information Technology</h5>
-                <p>Polytechnic University of the Philippines</p>
-                <small>2023 – Present</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-6">
-            <h2 class="section-title display-font mb-5 text-md-start">Certificates</h2>
-            <div class="certificate-grid" id="certificateGrid"></div>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <div class="modal fade" id="certificateModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content glass border-0">
-        <div class="modal-body text-center">
-          <img id="modalCertificateImg" class="img-fluid rounded-3" alt="Certificate preview">
-        </div>
-      </div>
-    </div>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo"><img src="images/logo.jpg" alt="Chrislhin Malabanan home"></span><span>Chrislhin Malabanan</span></a>
+  <a href="index.html" aria-current="page">About</a>
+  <a href="works.html">Projects</a>
+  <a href="contacts.html">Contact</a>
+  <button id="modeToggle">Dark</button>
+</nav>
+<main>
+<section class="hero">
+  <svg class="intro-art" viewBox="0 0 650 570" role="img" aria-label="Portrait of Chrislhin Malabanan">
+          <defs>
+            <clipPath id="intro-wave">
+              <path d="M100 0H650V434C600 502 467 599 365 560S298 421 153 393C49 373 -30 352 12 252S116 165 100 0Z"/>
+            </clipPath>
+            <clipPath id="intro-portrait">
+              <path d="M0 674Q25 643 57 637L127 620Q180 598 210 593L216 521Q192 520 196 473Q202 427 224 425L234 386Q239 329 298 312Q398 272 459 311Q505 290 509 355L512 381Q585 402 551 476Q543 508 472 532L464 546L483 563L476 569L454 593L420 642Q445 651 449 675Q511 705 549 760L614 829L657 913L672 960H0Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#intro-wave)">
+            <rect width="650" height="570" fill="#cde4ff"/>
+            <g transform="translate(94 -122) scale(.76)" clip-path="url(#intro-portrait)">
+              <image href="images/profile.jpg" width="720" height="960"/>
+            </g>
+          </g>
+        </svg>
+  <div class="copy">
+    <small class="status">Open to internships</small>
+    <h1>Chrislhin<br><i>Malabanan</i></h1>
+    <strong>IT student &amp; aspiring Data Analyst</strong>
+    <p>I’m a BSIT student at the Polytechnic University of the Philippines. I build responsive websites and currently seeking  internship and opportunity .</p>
+    <div class="actions"><a class="primary" href="works.html">View projects ↗</a>
+    <button id="cv">View CV</button><a href="contacts.html">Contact me</a></div>
   </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/home.js"></script>
+</section>
+<section>
+  <div class="heading"><h2>Selected projects</h2><a href="works.html">All projects →</a></div>
+  <div class="grid" id="worksGrid"></div>
+</section>
+<section>
+  <h2>Technical skills</h2>
+  <div id="skillsGrid"></div>
+</section>
+<section class="grid">
+  <div><h2>Education</h2><small>2023 – Present</small>
+    <h3>BS in Information Technology</h3><p>Polytechnic University of the Philippines</p></div>
+  <div><h2>Certificates</h2><div id="certs"></div></div>
+</section>
+<dialog id="preview" aria-label="Document preview">
+  <div class="actions"><a href="files/Chrislhin_Araña_Malabanan_CV.pdf" download>Download</a><a href="files/Chrislhin_Araña_Malabanan_CV.pdf" target="_blank" rel="noopener">Open ↗</a>
+  <button autofocus>Close ×</button></div>
+  <iframe title="Curriculum vitae" hidden></iframe><img alt="" hidden>
+</dialog>
+</main>
+<footer><span>Chrislhin Malabanan</span><a href="contacts.html">Get in touch ↗</a></footer>
 </body>
-
 </html>

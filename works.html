@@ -1,59 +1,30 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects and works by Chrislhin Malabanan — web development portfolio.">
-  <title>Works | Chrislhin Malabanan</title>
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playball&display=swap" rel="stylesheet">
+  <title>Chrislhin Malabanan | Projects</title>
+  <meta name="description" content="Chrislhin Malabanan — BSIT student, web developer and aspiring data analyst. Projects.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/works.js"></script>
+  
 </head>
-
-<body class="d-flex flex-column min-vh-100">
-  <nav class="navbar navbar-expand-lg navbar-light glass fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center" href="index.html">
-        <img src="images/logo.jpg" width="70" height="70" alt="Chrislhin Malabanan logo" class="rounded-circle me-2">
-        <span class="brand-name">Chrislhin Malabanan</span>
-      </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav nav-underline gap-4 me-3">
-          <li class="nav-item"><a class="nav-link" href="index.html">About Me</a></li>
-          <li class="nav-item"><a class="nav-link active" href="works.html">Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="contacts.html">Contact</a></li>
-        </ul>
-        <button id="modeToggle" class="btn btn-outline-dark btn-sm" type="button">Dark</button>
-      </div>
-    </div>
-  </nav>
-
-  <div class="navbar-spacer"></div>
-
-  <main class="flex-grow-1 py-5">
-    <div class="container">
-      <section class="glass rounded-4 p-5">
-        <header class="text-center mb-5">
-          <h1 class="section-title display-font mb-3">My Works</h1>
-          <p class="page-subtitle">Selected projects with live demos and source code.</p>
-        </header>
-
-        <div class="row row-cols-1 row-cols-md-2 g-4" id="worksGrid"></div>
-      </section>
-    </div>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/works.js"></script>
+<body>
+<nav aria-label="Main">
+  <a class="brand" href="index.html"><span class="logo"><img src="images/logo.jpg" alt="Chrislhin Malabanan home"></span><span>Chrislhin Malabanan</span></a>
+  <a href="index.html">About</a>
+  <a href="works.html" aria-current="page">Projects</a>
+  <a href="contacts.html">Contact</a>
+  <button id="modeToggle">Dark</button>
+</nav>
+<main>
+<header><small>Web &amp; mobile development</small><h1>My <i>projects</i></h1>
+<p>Explore mobile apps, booking systems, online stores, and galleries. Each project includes a link to its source code.</p></header>
+<div class="grid" id="worksGrid"></div>
+</main>
+<footer><span>Chrislhin Malabanan</span><a href="contacts.html">Get in touch ↗</a></footer>
 </body>
-
 </html>
